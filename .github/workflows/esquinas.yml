@@ -1,0 +1,15 @@
+name: Esquinas de salas (temporal)
+# Corre al pushear la rama de trabajo; deja en el log las esquinas de OSM.
+# Se borra antes del merge.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['herramientas/esquinas.py', '.github/workflows/esquinas.yml']
+jobs:
+  esquinas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python herramientas/esquinas.py
