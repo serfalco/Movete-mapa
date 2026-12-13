@@ -1,0 +1,19 @@
+name: Geocodificar salas (temporal)
+# Corre al pushear la rama de trabajo y deja en el log los candidatos de
+# Nominatim para las salas sin coordenadas. Se borra antes del merge.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['herramientas/geocodificar_salas.py', '.github/workflows/geocodificar.yml']
+jobs:
+  geo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: serfalco/movete-espectaculos
+          path: movete-espectaculos
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: MOVETE_ESPECTACULOS=movete-espectaculos python herramientas/geocodificar_salas.py
