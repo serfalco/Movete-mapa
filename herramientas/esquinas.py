@@ -1,6 +1,7 @@
 """Ubica salas por las esquinas de sus calles en OpenStreetMap (Overpass).
 
-Para las direcciones que Nominatim no encuentra con calle y número (13/12/2026,
+Se corrió una vez desde GitHub Actions; para repetirlo, correrlo en una máquina
+con internet. Para las direcciones que Nominatim no encuentra con calle y número (13/12/2026,
 pedido de Tres: "tenés todas las direcciones"). Una dirección "X y Y" o
 "X esquina Y" es la esquina; "X entre A y B" es el punto medio de la cuadra,
 entre las esquinas X-A y X-B. Imprime JSON con lo que encontró: un humano (o
