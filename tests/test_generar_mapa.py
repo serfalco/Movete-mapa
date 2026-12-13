@@ -296,10 +296,13 @@ class LugaresTests(unittest.TestCase):
         html = render_pagina(datos, HOY, zona='city-bell')
         self.assertIn('Biblioteca Popular Eduardo Galeano', html)
         self.assertNotIn('Museo de Física', html)
+        # La Estación Provincial es la sala "Meridiano V" del catálogo (mismas
+        # coordenadas de OSM): sale una vez, como sala, no repetida como lugar.
         meridiano = render_pagina(datos, HOY, zona='meridiano-v')
-        self.assertIn('Centro Cultural Estación Provincial', meridiano)
+        self.assertIn('<strong>Meridiano V</strong>', meridiano)
+        self.assertNotIn('Centro Cultural Estación Provincial', meridiano)
         casco = render_pagina(datos, HOY, zona='casco')
-        self.assertIn('Centro Cultural Estación Provincial', casco)   # Meridiano V es casco
+        self.assertIn('<strong>Meridiano V</strong>', casco)   # Meridiano V es casco
 
     def test_link_a_la_sala_solo_si_existe(self):
         datos = armar_datos(EVENTOS, HOY)
