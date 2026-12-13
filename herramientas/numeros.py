@@ -18,6 +18,7 @@ import urllib.request
 UA = 'movete.info-mapa/1.0 (https://movete.info/mapa/)'
 BBOX = '-35.05,-58.20,-34.78,-57.80'
 ENDPOINTS = ['https://overpass-api.de/api/interpreter',
+             'https://overpass-api.de/api/interpreter',
              'https://overpass.kumi.systems/api/interpreter',
              'https://overpass.private.coffee/api/interpreter']
 
@@ -53,10 +54,14 @@ def overpass(q: str) -> dict:
         try:
             req = urllib.request.Request(url, data=data, headers={'User-Agent': UA})
             with urllib.request.urlopen(req, timeout=200) as r:
-                return json.load(r)
+                cuerpo = r.read().decode('utf-8', 'replace')
+            try:
+                return json.loads(cuerpo)
+            except ValueError:
+                print(f'# {url} no devolvió JSON: {cuerpo[:400]!r}', flush=True)
         except Exception as e:  # noqa: BLE001
             print(f'# {url}: {e}', flush=True)
-            time.sleep(5)
+        time.sleep(5)
     raise SystemExit('ningún servidor de Overpass respondió')
 
 
