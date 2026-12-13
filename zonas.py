@@ -39,7 +39,9 @@ ZONA_DE_SALA = {
     'centro-de-arte-unlp': 'casco',
     'centro-de-capacitacion-informacion-e-investigacion-educativa-ciie': 'casco',
     'cine-ecoselect-espacio-incaa': 'casco',
+    'cine-select-espacio-incaa': 'casco',   # en el Pasaje Dardo Rocha
     'dynamo-teatro': 'meridiano-v',
+    'meridiano-v': 'meridiano-v',   # la Estación Provincial, como el lugar de lugares.py
     'el-teatro-bar': 'casco',
     'escenario-40': 'casco',
     'espacio-doble-t': 'casco',

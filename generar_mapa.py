@@ -37,6 +37,7 @@ from edicion import DIAS, MESES_ABR  # noqa: E402
 from generar_edicion import (  # noqa: E402
     _ALIAS_OBRA,
     agregar_evento_fijo_stand_up,
+    aviso_horario,
     CATEGORY_ORDER,
     calcular_alias_obras,
     cargar_eventos,
@@ -63,9 +64,10 @@ from lugares import LUGARES, TIPOS, horario_legible  # noqa: E402
 from puntos_partida import PUNTOS_PARTIDA  # noqa: E402
 from zonas import DENTRO_DE, ZONAS, zonas_de  # noqa: E402
 
-# El mapa muestra de hoy en adelante: la semana que filtra la página y un día
-# de margen, porque el generador corre martes, jueves y domingo.
-DIAS_VENTANA = 8
+# El mapa muestra los mismos 7 días que /en-vivo/ y la portada: de hoy a 6
+# días más. Con 8 mostraba el finde siguiente mientras la agenda terminaba el
+# miércoles (13/12/2026). Lo que ya pasó lo esconde mapa.js.
+DIAS_VENTANA = 7
 
 # Rubros en el orden de los botones. Cine va al final: es la cartelera de
 # cine clubs y espacios INCAA que trae la agenda, no la de /cine/.
@@ -212,7 +214,10 @@ def armar_datos(eventos: list[dict], hoy: date, dias: int = DIAS_VENTANA) -> dic
         lugar = evento_lugar(ev)
         vc = venue_canonico(lugar)
         info = venue_info(lugar)
-        direccion = str(ev.get('direccion') or info['direccion'] or '').strip()
+        # La dirección del catálogo de salas gana: es la verificada. La de la
+        # fuente solo sirve si la sala no está en el catálogo (las fuentes
+        # le ponían ", La Plata" a salas de Berisso).
+        direccion = str(info['direccion'] or ev.get('direccion') or '').strip()
 
         sala = None
         if vc and vc['lat'] is not None:
@@ -253,6 +258,7 @@ def armar_datos(eventos: list[dict], hoy: date, dias: int = DIAS_VENTANA) -> dic
             'entradas': evento_url(ev) if oslug else '',
             'zonas': zonas_de(vc['slug'] if vc else None, direccion),
             'gratis': modo_gratis(ev),
+            'duda': aviso_horario(ev),
         })
 
     items.sort(key=lambda e: (e['f'], e['titulo'].casefold()))
@@ -298,6 +304,8 @@ def render_item(item: dict, salas: dict) -> str:
         llegar_html = (f'\n        <a class="mapa-llegar" href="{esc(llegar)}" target="_blank" rel="noopener"'
                        f' aria-label="Cómo llegar a {lugar} en Google Maps">'
                        '<img src="/assets/icons/google-maps.svg" alt="" width="18" height="18"> Cómo llegar</a>')
+    duda_html = (f'\n        <p class="event-duda">⚠ {esc(item["duda"])}</p>'
+                 if item.get('duda') else '')
     sin_pin = '' if item['sala'] else '\n        <p class="mapa-sin-pin">Sin ubicación en el mapa todavía</p>'
     gratis_html = ''
     if item['gratis']:
@@ -313,7 +321,7 @@ def render_item(item: dict, salas: dict) -> str:
           <p class="mapa-dist" hidden></p>
         </div>
         <h3>{titulo_html}</h3>
-        <p class="event-meta">{meta}</p>{entradas}{sin_pin}
+        <p class="event-meta">{meta}</p>{duda_html}{entradas}{sin_pin}
         <div class="mapa-item-acciones">{llegar_html}
           <button type="button" class="mapa-ver" data-ver="{esc(item['sala'] or '')}"{'' if item['sala'] else ' hidden'}>Ver en el mapa</button>
         </div>
