@@ -49,7 +49,7 @@ ENDPOINTS = ['https://overpass-api.de/api/interpreter',
 
 def regex_nombre(calle: str) -> str:
     if calle.isdigit():
-        return f'(Calle|Avenida|Av\\.?|Boulevard) {calle}'
+        return f'(Calle|Avenida|Boulevard) {calle}'
     return calle
 
 
