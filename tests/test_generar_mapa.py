@@ -29,7 +29,7 @@ def ev(titulo, fecha, lugar, categoria='teatro', **extra):
 EVENTOS = [
     ev('Sociedad Platense de Stand Up', '2026-11-21 21:30:00', 'Tres Empanadas Comedia', 'stand-up',
        url='https://tresempanadas.com.ar/reservas/'),
-    ev('Obra en sala sin coordenadas', '2026-11-22 20:00:00', 'Colibrí Arte y Cultura'),
+    ev('Obra en sala sin coordenadas', '2026-11-22 20:00:00', 'Entre Pueblos'),
     ev('Feria en un lugar suelto', '2026-11-23 11:00:00', 'Galpón inventado', 'ferias'),
     ev('Show que ya pasó', '2026-11-19 21:00:00', 'Casa Hereje', 'musica'),
     ev('Show muy lejano', '2026-12-25 21:00:00', 'Casa Hereje', 'musica'),
@@ -38,7 +38,7 @@ EVENTOS = [
     ev('Sin fecha', '', 'Casa Hereje'),
     ev('Algo en La Plata', '2026-11-22 18:00:00', 'La Plata', 'otros'),
     ev('Milonga', '2026-11-22 21:00:00', 'Dynamo Teatro', 'danza'),
-    ev('Jazz en City Bell', '2026-11-22 21:00:00', 'Desafinado Club', 'musica'),
+    ev('Jazz en City Bell', '2026-11-22 21:00:00', 'Entre Pueblos', 'musica'),
 ]
 
 
@@ -61,7 +61,7 @@ class ArmarDatosTests(unittest.TestCase):
     def test_sala_sin_coordenadas_sale_en_la_lista_sin_pin(self):
         sin = self.por_titulo['Obra en sala sin coordenadas']
         self.assertIsNone(sin['sala'])
-        self.assertIn('colibri-arte-y-cultura', self.datos['sin_coordenadas'])
+        self.assertIn('entre-pueblos', self.datos['sin_coordenadas'])
         self.assertIsNone(self.por_titulo['Feria en un lugar suelto']['sala'])
         self.assertIn('galpon-inventado', self.datos['sin_coordenadas'])
 
@@ -128,11 +128,11 @@ class ZonasTests(unittest.TestCase):
         self.assertEqual(self.por_titulo['Milonga']['zonas'], {'meridiano-v', 'casco'})
 
     def test_sala_sin_coordenadas_entra_si_la_direccion_lo_dice(self):
-        # Desafinado no tiene pin, pero su dirección dice "City Bell".
+        # Entre Pueblos no tiene pin, pero su dirección dice "City Bell".
         jazz = self.por_titulo['Jazz en City Bell']
         self.assertIsNone(jazz['sala'])
         self.assertEqual(jazz['zonas'], {'city-bell'})
-        self.assertEqual(self.por_titulo['Obra en sala sin coordenadas']['zonas'], set())
+        self.assertEqual(self.por_titulo['Feria en un lugar suelto']['zonas'], set())
 
     def test_pagina_de_zona(self):
         html = render_pagina(self.datos, HOY, zona='city-bell')
@@ -327,7 +327,7 @@ class GenerarTests(unittest.TestCase):
             self.assertEqual(info['salas_con_pin'], 3)
             for z in ('casco', 'meridiano-v', 'city-bell', 'ensenada'):
                 self.assertTrue((Path(tmp) / 'mapa' / z / 'index.html').exists(), z)
-            self.assertIn('Colibrí Arte y Cultura', info['sin_coordenadas'])
+            self.assertIn('Entre Pueblos', info['sin_coordenadas'])
 
 
 if __name__ == '__main__':

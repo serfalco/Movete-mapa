@@ -74,6 +74,11 @@ ZONA_DE_SALA = {
     'teatro-rene-favaloro': 'casco',
     'teatro-unlp-y-biblioteca-popular-teatral-alberto-mediza': 'casco',
     'tres-empanadas-comedia': 'casco',
+    'colibri-arte-y-cultura': 'casco',   # calle y número en OSM, 13/12/2026
+    'asociacion-de-jubilados-y-pensionados-caja-de-abogados': 'casco',   # calle y número en OSM, 13/12/2026
+    'rayuela-libros': 'casco',   # calle y número en OSM, 13/12/2026
+    'la-merceria-teatro': 'casco',   # calle y número en OSM, 13/12/2026
+    'jardin-botanico-del-parque-saavedra': 'casco',   # calle y número en OSM, 13/12/2026
     'teatro-abierto': 'casco',   # esquinas de OSM, 13/12/2026
     'teatro-armando-discepolo': 'casco',   # esquinas de OSM, 13/12/2026
     'teatro-el-escape': 'casco',   # esquinas de OSM, 13/12/2026

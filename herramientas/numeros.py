@@ -1,5 +1,8 @@
 """Ubica salas por calle y número con las direcciones cargadas en OSM.
 
+Se corrió una vez desde GitHub Actions; para repetirlo, correrlo en una
+máquina con internet.
+
 Para las que no tienen esquina en el catálogo (13/12/2026, pedido de Tres:
 "con calle y número llegás bien"). Baja de Overpass todo lo que tenga
 addr:street + addr:housenumber en esas calles y, para cada sala, toma el
