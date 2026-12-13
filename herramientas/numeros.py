@@ -58,7 +58,7 @@ def overpass(q: str) -> dict:
             try:
                 return json.loads(cuerpo)
             except ValueError:
-                print(f'# {url} no devolvió JSON: ' + ' | '.join(re.findall(r'Error[^<]*', cuerpo))[:600], flush=True)
+                print(f'# {url} no devolvió JSON: ' + ' '.join(re.sub(r'<[^>]+>', ' ', cuerpo).split())[-700:], flush=True)
         except Exception as e:  # noqa: BLE001
             print(f'# {url}: {e}', flush=True)
         time.sleep(5)
