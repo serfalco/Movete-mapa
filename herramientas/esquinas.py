@@ -42,38 +42,50 @@ SALAS = {
 }
 
 
-def patron(calle: str) -> str:
+ENDPOINTS = ['https://overpass-api.de/api/interpreter',
+             'https://overpass.kumi.systems/api/interpreter',
+             'https://overpass.private.coffee/api/interpreter']
+
+
+def regex_nombre(calle: str) -> str:
     if calle.isdigit():
-        return f'^(Calle|Avenida|Av\\\\.?|Boulevard) {calle}$'
-    return calle  # nombre: se busca contenido ("Diagonal 78", "Nueva York")
+        return f'(Calle|Avenida|Av\\.?|Boulevard) {calle}'
+    return calle
 
 
-def esquinas(a: str, b: str) -> list[tuple[float, float]]:
-    q = f"""[out:json][timeout:60];
-way["highway"]["name"~"{patron(a)}"]({BBOX})->.a;
-way["highway"]["name"~"{patron(b)}"]({BBOX})->.b;
-node(w.a)->.na;
-node(w.b)->.nb;
-node.na.nb;
-out;"""
+def bajar_calles() -> dict[str, list[list[int]]]:
+    """Un solo pedido con todas las calles que hacen falta: nombre -> listas
+    de ids de nodo (una por tramo)."""
+    nombres = sorted({regex_nombre(x) for calle, cruces in SALAS.values() for x in [calle, *cruces]})
+    rx = '^(' + '|'.join(nombres) + ')$'
+    q = f'[out:json][timeout:180];way["highway"]["name"~"{rx}"]({BBOX});out body;>;out skel qt;'
     data = urllib.parse.urlencode({'data': q}).encode()
-    req = urllib.request.Request('https://overpass-api.de/api/interpreter', data=data,
-                                 headers={'User-Agent': UA})
-    time.sleep(2)
-    for intento in range(3):
+    for url in ENDPOINTS:
         try:
-            with urllib.request.urlopen(req, timeout=90) as r:
-                return [(round(e['lat'], 6), round(e['lon'], 6)) for e in json.load(r)['elements']]
+            req = urllib.request.Request(url, data=data, headers={'User-Agent': UA})
+            with urllib.request.urlopen(req, timeout=200) as r:
+                return json.load(r)
         except Exception as e:  # noqa: BLE001
-            err = str(e)
-            time.sleep(10)
-    return [('error', err)]
+            print(f'# {url}: {e}', flush=True)
+            time.sleep(5)
+    raise SystemExit('ningún servidor de Overpass respondió')
 
 
 def main() -> None:
+    import re
+    data = bajar_calles()
+    nodos = {e['id']: (round(e['lat'], 6), round(e['lon'], 6)) for e in data['elements'] if e['type'] == 'node'}
+    ways = [e for e in data['elements'] if e['type'] == 'way']
+
+    def nodos_de(calle: str) -> set[int]:
+        rx = re.compile('^(' + regex_nombre(calle) + ')$')
+        return {n for w in ways if rx.match(w.get('tags', {}).get('name', '')) for n in w['nodes']}
+
     out = {}
     for clave, (calle, cruces) in SALAS.items():
-        out[clave] = {'calle': calle, 'cruces': {c: esquinas(calle, c) for c in cruces}}
+        base = nodos_de(calle)
+        out[clave] = {'calle': calle,
+                      'cruces': {c: sorted({nodos[n] for n in base & nodos_de(c) if n in nodos}) for c in cruces}}
     print(json.dumps(out, ensure_ascii=False, indent=1))
 
 
