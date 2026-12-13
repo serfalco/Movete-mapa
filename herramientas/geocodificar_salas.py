@@ -1,5 +1,8 @@
 """Busca en Nominatim/OSM las salas de VENUES_DIRECCIONES sin coordenadas.
 
+Desde Claude no hay salida a Nominatim: se corrió una vez desde GitHub
+Actions (13/12/2026). Para repetirlo, correrlo en una máquina con internet.
+
 No escribe nada en el catálogo: imprime los candidatos y una persona decide
 cuáles se cargan. Criterio de siempre: se acepta solo si OSM coincide en
 calle y número, o en nombre y calle. Nunca se inventa ni se deduce una

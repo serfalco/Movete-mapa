@@ -74,6 +74,9 @@ ZONA_DE_SALA = {
     'teatro-rene-favaloro': 'casco',
     'teatro-unlp-y-biblioteca-popular-teatral-alberto-mediza': 'casco',
     'tres-empanadas-comedia': 'casco',
+    'ciudad-de-gatos': 'meridiano-v',   # Nominatim 13/12/2026
+    'espacio-44': 'casco',   # Nominatim 13/12/2026
+    'teatro-opera-la-plata': 'casco',   # Nominatim 13/12/2026
     # Biblioteca Popular Mafalda y Libertad: Arturo Seguí, sin página de zona.
 }
 
