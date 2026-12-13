@@ -74,6 +74,24 @@ ZONA_DE_SALA = {
     'teatro-rene-favaloro': 'casco',
     'teatro-unlp-y-biblioteca-popular-teatral-alberto-mediza': 'casco',
     'tres-empanadas-comedia': 'casco',
+    'colibri-arte-y-cultura': 'casco',   # calle y número en OSM, 13/12/2026
+    'asociacion-de-jubilados-y-pensionados-caja-de-abogados': 'casco',   # calle y número en OSM, 13/12/2026
+    'rayuela-libros': 'casco',   # calle y número en OSM, 13/12/2026
+    'la-merceria-teatro': 'casco',   # calle y número en OSM, 13/12/2026
+    'jardin-botanico-del-parque-saavedra': 'casco',   # calle y número en OSM, 13/12/2026
+    'teatro-abierto': 'casco',   # esquinas de OSM, 13/12/2026
+    'teatro-armando-discepolo': 'casco',   # esquinas de OSM, 13/12/2026
+    'teatro-el-escape': 'casco',   # esquinas de OSM, 13/12/2026
+    'teatro-la-lechuza': 'casco',   # esquinas de OSM, 13/12/2026
+    'telon-negro-teatro': 'casco',   # esquinas de OSM, 13/12/2026
+    'cine-club-proyecciones-terrestres': 'casco',   # esquinas de OSM, 13/12/2026
+    'refugio-62': 'casco',   # esquinas de OSM, 13/12/2026
+    'la-maga-club-de-arte': 'casco',   # esquinas de OSM, 13/12/2026
+    'teatro-el-altillo-del-sur': 'casco',   # esquinas de OSM, 13/12/2026
+    'pura-vida': 'casco',   # esquinas de OSM, 13/12/2026
+    'espacio-cultural-la-hormiguera': 'casco',   # esquinas de OSM, 13/12/2026
+    'blondie-cultural': 'casco',   # esquinas de OSM, 13/12/2026
+    'distrito-de-arte-y-cultura': 'casco',   # esquinas de OSM, 13/12/2026
     'ciudad-de-gatos': 'meridiano-v',   # Nominatim 13/12/2026
     'espacio-44': 'casco',   # Nominatim 13/12/2026
     'teatro-opera-la-plata': 'casco',   # Nominatim 13/12/2026
