@@ -1,4 +1,4 @@
-name: Esquina Entre Pueblos (temporal)
+name: Esquinas de 3 salas (temporal)
 on:
   push:
     branches: ['claude/**']
@@ -11,7 +11,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: |
-          cd herramientas && python -c "
+          cd herramientas
+          for i in 1 2 3 4 5 6; do
+            python -c "
           import esquinas as e
-          e.SALAS = {'entre_pueblos': ('Calle 13 ?[cC]', ['472', '473'])}
-          e.main()"
+          e.SALAS = {'entre_pueblos': ('Calle 13 ?[cC]', ['472', '473']),
+                     'puerta_b': ('Avenida Montevideo|Montevideo', ['18']),
+                     'tcb_berisso': ('2', ['169'])}
+          e.main()" > out.json && cat out.json && break
+            sleep 40
+          done
