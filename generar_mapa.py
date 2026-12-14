@@ -20,7 +20,6 @@ import argparse
 import hashlib
 import json
 import os
-import re
 import shutil
 import sys
 from datetime import date, datetime, time, timedelta
@@ -48,6 +47,7 @@ from generar_edicion import (  # noqa: E402
     evento_url,
     hoy_argentina,
     _precio,
+    modo_gratis,
     normalizar_categorias,
     obra_slug,
     parse_fecha,
@@ -82,21 +82,8 @@ LUGARES_GENERICOS = {'la-plata', 'gran-la-plata', 'a-confirmar', 'online', 'virt
 SALAS_DE_LA_CASA = {'tres-empanadas-comedia'}
 AVISO_URL = 'https://tresempanadas.com.ar/reservas/?utm_source=movete&utm_medium=mapa&utm_campaign=aviso'
 
-# "Gratis (confirmados)": solo lo que lo dice con todas las letras. Que falten
-# algunos no importa; que aparezca uno que no lo es, sí.
-_GRATIS = re.compile(r'\b(gratis|gratuit[oa]s?|entrada (libre|liberada)|sin costo|no arancelad[oa]s?)\b')
-_GORRA = re.compile(r'\ba la gorra\b')
-
-
-def modo_gratis(ev: dict) -> str:
-    """'gorra', 'gratis' o '' según el texto del evento (o un precio 0 de la fuente)."""
-    texto = _normalizar(' '.join(str(ev.get(k) or '') for k in
-                                 ('titulo', 'title', 'sinopsis', 'descripcion', 'precio_texto')))
-    if _GORRA.search(texto):
-        return 'gorra'
-    if _GRATIS.search(texto) or _precio(ev) == 0:
-        return 'gratis'
-    return ''
+# "Gratis (confirmados)": modo_gratis viene de generar_edicion, así el mapa y
+# la cartelera marcan lo mismo.
 
 
 def pines_por_coordenada() -> dict[tuple[float, float], tuple[str, dict]]:
