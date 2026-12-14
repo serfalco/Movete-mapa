@@ -1,0 +1,17 @@
+name: Esquina Entre Pueblos (temporal)
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/esquina-entre-pueblos.yml']
+jobs:
+  esq:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          cd herramientas && python -c "
+          import esquinas as e
+          e.SALAS = {'entre_pueblos': ('Calle 13 ?[cC]', ['472', '473'])}
+          e.main()"
