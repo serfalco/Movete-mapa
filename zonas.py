@@ -102,6 +102,7 @@ ZONA_DE_SALA = {
     'basilica-del-sagrado-corazon-de-jesus': 'casco',
     'espacio-crumb': 'casco',
     'crisoles': 'casco',
+    'parda': 'casco',
     'espacio-44': 'casco',   # Nominatim 13/12/2026
     'teatro-opera-la-plata': 'casco',   # Nominatim 13/12/2026
     # Biblioteca Popular Mafalda y Libertad: Arturo Seguí, sin página de zona.
