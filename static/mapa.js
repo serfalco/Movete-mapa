@@ -508,4 +508,10 @@
   marcarGrupo('cuando', estado.cuando);
   iniciarMapa();
   aplicar();
+
+  // Desde el botón "Qué hay cerca tuyo ahora" de la portada (/mapa/?cerca=1):
+  // pide la ubicación de entrada, sin otro clic.
+  if (/[?&]cerca=1\b/.test(location.search)) {
+    document.querySelector('.mapa-geo').click();
+  }
 })();
