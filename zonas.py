@@ -102,7 +102,17 @@ ZONA_DE_SALA = {
     'basilica-del-sagrado-corazon-de-jesus': 'casco',
     'espacio-crumb': 'casco',
     'crisoles': 'casco',
-    'parda': 'casco',
+    'parda': 'meridiano-v',   # Nominatim: Calle 18 1862, Meridiano V
+    'pampa-cultural': 'casco',
+    'sala-30-11-30': 'casco',
+    'centro-cultural-buena-vista': 'casco',
+    'centro-gallego-de-la-plata': 'casco',
+    'rabieta': 'casco',
+    'corner-el-bar': 'casco',
+    'espacio-beirut': 'casco',
+    'pasillo-9': 'casco',
+    'mush-room': 'casco',
+    'teatro-del-colegio-nuestra-senora-de-la-misericordia': 'casco',
     'espacio-44': 'casco',   # Nominatim 13/12/2026
     'teatro-opera-la-plata': 'casco',   # Nominatim 13/12/2026
     # Biblioteca Popular Mafalda y Libertad: Arturo Seguí, sin página de zona.
