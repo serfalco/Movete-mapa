@@ -1,0 +1,11 @@
+name: Geo direcciones de Tres (temporal)
+on:
+  push:
+    branches: ['claude/**']
+jobs:
+  geo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python herramientas/geo_tres.py
