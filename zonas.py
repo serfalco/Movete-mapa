@@ -93,6 +93,15 @@ ZONA_DE_SALA = {
     'blondie-cultural': 'casco',   # esquinas de OSM, 13/12/2026
     'distrito-de-arte-y-cultura': 'casco',   # esquinas de OSM, 13/12/2026
     'ciudad-de-gatos': 'meridiano-v',   # Nominatim 13/12/2026
+    # Salas nuevas del 15/12/2026: zona por la dirección (Berisso) o por estar
+    # dentro de las diagonales del casco.
+    'parque-civico-de-berisso': 'berisso',
+    'raices-del-dawson': 'berisso',
+    'plaza-moreno': 'casco',
+    'casa-jiron': 'casco',
+    'basilica-del-sagrado-corazon-de-jesus': 'casco',
+    'espacio-crumb': 'casco',
+    'crisoles': 'casco',
     'espacio-44': 'casco',   # Nominatim 13/12/2026
     'teatro-opera-la-plata': 'casco',   # Nominatim 13/12/2026
     # Biblioteca Popular Mafalda y Libertad: Arturo Seguí, sin página de zona.
