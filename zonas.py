@@ -111,6 +111,16 @@ ZONA_DE_SALA = {
     'corner-el-bar': 'casco',
     'espacio-beirut': 'casco',
     'pasillo-9': 'casco',
+    # 16/12/2026: salas buscadas en la web, todas dentro del casco.
+    'compinche': 'casco',
+    'casa-tomada-wine-house': 'casco',
+    'ateneo-nestor-kirchner': 'casco',
+    'centro-cultural-estacion-circunvalacion': 'casco',
+    'bunker-refugio-de-sabores': 'casco',
+    'ravello-jardin': 'casco',
+    'hazana-bar-de-barrio': 'casco',
+    'hipodromo-de-la-plata': 'casco',
+    'catedral-de-la-plata': 'casco',
     'mush-room': 'casco',
     'teatro-del-colegio-nuestra-senora-de-la-misericordia': 'casco',
     'espacio-44': 'casco',   # Nominatim 13/12/2026
