@@ -347,6 +347,11 @@
 }
 .mapa-casa-texto { min-width: 0; }
 .mapa-casa-cuando, .mapa-casa-dist { white-space: nowrap; }
+/* En celular, mientras está el banner de pie de Tres Empanadas, este aviso no
+   se muestra: eran dos avisos de lo mismo, uno encima del otro. */
+@media (max-width: 720px) {
+  body.con-banner-pie .mapa-casa { display: none; }
+}
 @media (max-width: 480px) {
   .mapa-casa { border-radius: 14px; }
 }

@@ -47,11 +47,13 @@ from generar_edicion import (  # noqa: E402
     evento_titulo,
     evento_url,
     hoy_argentina,
+    limpiar_direccion,
     _precio,
     modo_gratis,
     normalizar_categorias,
     obra_slug,
     parse_fecha,
+    texto_link_tarjeta,
 )
 from venues import (  # noqa: E402
     VENUES_DIRECCIONES,
@@ -205,7 +207,7 @@ def armar_datos(eventos: list[dict], hoy: date, dias: int = DIAS_VENTANA) -> dic
         # La dirección del catálogo de salas gana: es la verificada. La de la
         # fuente solo sirve si la sala no está en el catálogo (las fuentes
         # le ponían ", La Plata" a salas de Berisso).
-        direccion = str(info['direccion'] or ev.get('direccion') or '').strip()
+        direccion = limpiar_direccion(info['direccion'] or ev.get('direccion') or '')
 
         sala = None
         if vc and vc['lat'] is not None:
@@ -247,6 +249,7 @@ def armar_datos(eventos: list[dict], hoy: date, dias: int = DIAS_VENTANA) -> dic
             'zonas': zonas_de(vc['slug'] if vc else None, direccion),
             'gratis': modo_gratis(ev),
             'duda': aviso_horario(ev),
+            'accion': texto_link_tarjeta(ev),
         })
 
     items.sort(key=lambda e: (e['f'], e['titulo'].casefold()))
@@ -290,7 +293,7 @@ def render_item(item: dict, salas: dict) -> str:
     entradas = ''
     if item['entradas']:
         entradas = (f'\n        <p class="event-ticket"><a class="card-link" href="{esc(item["entradas"])}" '
-                    'target="_blank" rel="noopener">Entradas y más info →</a></p>')
+                    f'target="_blank" rel="noopener">{esc(item["accion"])} →</a></p>')
     llegar = como_llegar(item, salas)
     llegar_html = ''
     if llegar:
