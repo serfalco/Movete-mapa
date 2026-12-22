@@ -32,7 +32,8 @@ AQUI = Path(__file__).resolve().parent
 ESPECTACULOS = Path(os.environ.get('MOVETE_ESPECTACULOS', AQUI.parent / 'movete-espectaculos'))
 sys.path.insert(0, str(ESPECTACULOS))
 
-from edicion import DIAS, MESES_ABR  # noqa: E402
+from edicion import (  # noqa: E402
+    DIAS, MESES_ABR, dia_de_salida, es_trasnoche, texto_trasnoche)
 from generar_edicion import (  # noqa: E402
     _ALIAS_OBRA,
     agregar_evento_fijo_stand_up,
@@ -279,8 +280,13 @@ def render_item(item: dict, salas: dict) -> str:
     lugar = esc(item['lugar'])
     lugar_html = f'<a href="{esc(item["sala_url"])}">{lugar}</a>' if item['sala_url'] else lugar
     hora = _hora(f, item['sin_hora'])
-    meta = ' · '.join(p for p in [f'{DIAS[f.weekday()][:3]} {hora} hs' if hora
-                                   else DIAS[f.weekday()], lugar_html] if p)
+    # La 1 AM del viernes es la noche del jueves, como en la cartelera.
+    crudo = f.strftime('%Y-%m-%d %H:%M:%S')
+    dia = f.date()
+    cuando = f'{DIAS[f.weekday()][:3]} {hora} hs' if hora else DIAS[f.weekday()]
+    if hora and es_trasnoche(crudo):
+        dia, cuando = dia_de_salida(crudo), texto_trasnoche(crudo)
+    meta = ' · '.join(p for p in [cuando, lugar_html] if p)
     entradas = ''
     if item['entradas']:
         entradas = (f'\n        <p class="event-ticket"><a class="card-link" href="{esc(item["entradas"])}" '
@@ -303,7 +309,7 @@ def render_item(item: dict, salas: dict) -> str:
           data-inicio="{item['inicio']}" data-sin-hora="{'1' if item['sin_hora'] else ''}"
           data-sala="{esc(item['sala'] or '')}" data-gratis="{esc(item['gratis'])}">
         <div class="event-card-topline">
-          <p class="event-date">{f.day} {MESES_ABR[f.month]}</p>
+          <p class="event-date">{dia.day} {MESES_ABR[dia.month]}</p>
           <p class="pill">{esc(cat_label(cat))}</p>{gratis_html}
           <p class="mapa-dist" hidden></p>
         </div>
