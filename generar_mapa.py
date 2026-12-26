@@ -448,6 +448,35 @@ def render_zonas(cuentas: dict[str, int], actual: str | None) -> str:
             + '\n        '.join(links) + '\n      </nav>')
 
 
+SITIO = 'https://movete.info'
+
+
+def render_schema(items: list[dict], nombre: str, page_url: str) -> str:
+    """JSON-LD de la página: qué es, la lista de shows con el link a la ficha
+    de cada uno (ahí están los datos completos del evento) y las migas."""
+    enlaces: dict[str, str] = {}
+    for it in items:
+        if it['link'].startswith('/en-vivo/obra/'):
+            enlaces.setdefault(SITIO + it['link'], it['titulo'])
+    pagina = {'@context': 'https://schema.org', '@type': 'CollectionPage', '@id': page_url,
+              'url': page_url, 'name': nombre, 'inLanguage': 'es-AR',
+              'isPartOf': {'@id': f'{SITIO}/#sitio'},
+              'publisher': {'@id': f'{SITIO}/#organizacion'}}
+    if enlaces:
+        pagina['mainEntity'] = {'@type': 'ItemList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i, 'url': u, 'name': t}
+            for i, (u, t) in enumerate(list(enlaces.items())[:60], 1)]}
+    pasos = [('MoVeTe', f'{SITIO}/'), ('Mapa cultural', f'{SITIO}/mapa/')]
+    if page_url != pasos[-1][1]:
+        pasos.append((nombre, page_url))
+    migas = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i, 'name': n, 'item': u} for i, (n, u) in enumerate(pasos, 1)]}
+    # "</" cortaría el <script> si un título lo trajera.
+    return ''.join('<script type="application/ld+json">'
+                   + json.dumps(d, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+                   for d in (pagina, migas))
+
+
 def render_pagina(datos: dict, hoy: date, zona: str | None = None,
                   cuentas: dict[str, int] | None = None,
                   paginas_sala: set[str] | None = None) -> str:
@@ -494,6 +523,7 @@ def render_pagina(datos: dict, hoy: date, zona: str | None = None,
         page_url=page_url,
         # Una zona sin eventos existe (no rompe links viejos) pero no se indexa.
         robots='<meta name="robots" content="noindex, follow">' if not items else '',
+        schema=render_schema(items, h1 if zona else 'Mapa cultural de La Plata', page_url),
         eyebrow=esc(eyebrow),
         h1=esc(h1),
         lead=esc(lead),

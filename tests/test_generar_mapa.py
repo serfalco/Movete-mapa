@@ -327,6 +327,25 @@ class LugaresTests(unittest.TestCase):
         self.assertIn('<a href="/en-vivo/sala/museo-almafuerte/">Museo Almafuerte</a>', html)
 
 
+class SchemaTests(unittest.TestCase):
+    def _ld(self, **k):
+        html = render_pagina(armar_datos(EVENTOS, HOY), HOY, **k)
+        return [json.loads(m) for m in
+                re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
+
+    def test_lista_con_links_a_las_fichas(self):
+        pagina, migas = self._ld()
+        items = pagina['mainEntity']['itemListElement']
+        self.assertTrue(items)
+        self.assertTrue(all(i['url'].startswith('https://movete.info/en-vivo/obra/') for i in items))
+        self.assertEqual(len({i['url'] for i in items}), len(items))
+        self.assertEqual(len(migas['itemListElement']), 2)
+
+    def test_migas_de_zona(self):
+        _pagina, migas = self._ld(zona='casco')
+        self.assertEqual(migas['itemListElement'][-1]['item'], 'https://movete.info/mapa/casco/')
+
+
 class GenerarTests(unittest.TestCase):
     def test_escribe_la_pagina_y_los_estaticos(self):
         with tempfile.TemporaryDirectory() as tmp:
