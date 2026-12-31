@@ -245,7 +245,9 @@ def armar_datos(eventos: list[dict], hoy: date, dias: int = DIAS_VENTANA) -> dic
             'sala_url': f"/en-vivo/sala/{vc['slug']}/" if vc else '',
             'direccion': direccion,
             'link': f'/en-vivo/obra/{oslug}/' if oslug else evento_url(ev),
-            'entradas': evento_url(ev) if oslug else '',
+            # 'Más info' lleva a la ficha; afuera solo se va a comprar o reservar.
+            'entradas': ('' if not oslug else f'/en-vivo/obra/{oslug}/'
+                         if texto_link_tarjeta(ev) == 'Más info' else evento_url(ev)),
             'zonas': zonas_de(vc['slug'] if vc else None, direccion),
             'gratis': modo_gratis(ev),
             'duda': aviso_horario(ev),
@@ -292,8 +294,9 @@ def render_item(item: dict, salas: dict) -> str:
     meta = ' · '.join(p for p in [cuando, lugar_html] if p)
     entradas = ''
     if item['entradas']:
-        entradas = (f'\n        <p class="event-ticket"><a class="card-link" href="{esc(item["entradas"])}" '
-                    f'target="_blank" rel="noopener">{esc(item["accion"])} →</a></p>')
+        attrs = ' target="_blank" rel="noopener"' if item['entradas'].startswith('http') else ''
+        entradas = (f'\n        <p class="event-ticket"><a class="card-link" href="{esc(item["entradas"])}"'
+                    f'{attrs}>{esc(item["accion"])} →</a></p>')
     llegar = como_llegar(item, salas)
     llegar_html = ''
     if llegar:
